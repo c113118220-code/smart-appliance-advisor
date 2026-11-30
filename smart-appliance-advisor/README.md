@@ -41,9 +41,41 @@ gantt
     H. 跨裝置整合測試         :d1, after c1, 5d
     I. 雲端部署與文件撰寫     :d2, after d1, 5d
 ```
+### 3. 專案要徑法網路圖（PERT / CPM Network Diagram）
 
-   
-   
+* **要徑（Critical Path）**：`A (7天) → B (7天) → D (8天) → E (7天) → G (7天) → H (5天) → I (5天)`，總工期為 **46 天**。
+
+```mermaid
+flowchart LR
+    Start((開始)) --> A["A: 需求訪談與分析<br/>(7天) [要徑]"]
+    A --> B["B: UI 分鏡與 ERD 設計<br/>(7天) [要徑]"]
+    
+    B --> C["C: 前端架構與問卷 UI<br/>(10天)"]
+    B --> D["D: IndexedDB 資料庫建置<br/>(8天) [要徑]"]
+    
+    C --> F["F: 套餐卡片與 QR Code<br/>(7天)"]
+    D --> E["E: 階層式推薦演算法<br/>(7天) [要徑]"]
+    
+    E --> F
+    E --> G["G: 商品 CRUD 與歷史紀錄<br/>(7天) [要徑]"]
+    
+    F --> H["H: 跨裝置整合測試<br/>(5天) [要徑]"]
+    G --> H
+    
+    H --> I["I: 雲端部署與文件定稿<br/>(5天) [要徑]"]
+    I --> End((完成))
+
+    style Start fill:#E6007E,color:#FFFFFF,stroke:#B30062
+    style End fill:#E6007E,color:#FFFFFF,stroke:#B30062
+    style A fill:#FFF0F7,stroke:#E6007E,stroke-width:2px
+    style B fill:#FFF0F7,stroke:#E6007E,stroke-width:2px
+    style D fill:#FFF0F7,stroke:#E6007E,stroke-width:2px
+    style E fill:#FFF0F7,stroke:#E6007E,stroke-width:2px
+    style G fill:#FFF0F7,stroke:#E6007E,stroke-width:2px
+    style H fill:#FFF0F7,stroke:#E6007E,stroke-width:2px
+    style I fill:#FFF0F7,stroke:#E6007E,stroke-width:2px
+   ```
+
 
 
 
